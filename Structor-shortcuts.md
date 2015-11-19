@@ -5,8 +5,8 @@ Clipboard is empty
   * __Esc__ ```windows```
   * __Esc__ ```mac os```
 * Delete selected component on the page
-  * __Delete__ ```windows```
-  * __Delete__ ```mac os```
+  * __Del__ or __Backspace__ ```windows```
+  * __Del__ or __Backspace__ ```mac os```
 * Undo
   * __Ctrl + Z__ ```windows```
   * __&#8984; + Z__ ```mac os x```
