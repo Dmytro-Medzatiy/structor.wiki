@@ -6,7 +6,7 @@ Information about what keywords and variables are acceptable by particular gener
 
 * ```PROJECT_DIR/.structor/generators/<some generator>/readme.md```
 
-
+Before we continue it is highly recommended to get familiar with Structor's component model representation here: [https://github.com/ipselon/structor/wiki/Structor's-component-model-representation](https://github.com/ipselon/structor/wiki/Structor's-component-model-representation)
 
 #### Meta
 
@@ -39,4 +39,3 @@ As an example of metadata for generator we can review the metadata for simple Re
 24      ]
 25  }
 ```
-
