@@ -1,1 +1,3 @@
-Welcome to the structor wiki!
+Contents
+-------
+* [Structor shortcuts](https://github.com/ipselon/structor/wiki/Structor-shortcuts)
