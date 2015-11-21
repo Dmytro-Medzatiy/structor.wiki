@@ -1,0 +1,1 @@
+[Back to documentation contents](https://github.com/ipselon/structor/wiki/Structor-documentation-contents)
