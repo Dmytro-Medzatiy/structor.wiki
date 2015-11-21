@@ -6,11 +6,11 @@ Information about what keywords and variables are acceptable by particular gener
 
 * ```PROJECT_DIR/.structor/generators/<some generator>/readme.md```
 
-Before we continue it is highly recommended to get familiar with Structor's component model representation here: [https://github.com/ipselon/structor/wiki/Structor's-component-model-representation](https://github.com/ipselon/structor/wiki/Structor's-component-model-representation)
+Before you continue reading it is highly recommended to get familiar with Structor's component model representation here: [https://github.com/ipselon/structor/wiki/Structor's-component-model-representation](https://github.com/ipselon/structor/wiki/Structor's-component-model-representation)
 
 #### Meta
 
-As an example of metadata for generator we can review the metadata for simple React component generator in [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack) boilerplate.
+As an example of metadata for the generator, we can review the metadata for simple React component generator in [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack) boilerplate.
 
 ```json5
 01 "component": {
@@ -39,3 +39,26 @@ As an example of metadata for generator we can review the metadata for simple Re
 24      ]
 25  }
 ```
+
+In this particular case of generator metadata consists of two parts: ***component*** and ***render***.
+
+As we can see, a ***handlers*** section starts on `02` line. Handlers are responsible for handling events in React component, and here we can describe what handlers will have this component and what functions passed as properties to this component they will invoke.
+
+On the `03` line we can see a description of ***handleOnClick*** handler which has to call ***onPanelButtonClick*** function which was passed as the property to this component. Additionally, the function has one parameter which value will be taken from ***this.refs.inputText*** (in terms of React). So, the resulting source code of component will be following:
+
+```javascript
+    constructor(props, content) {
+        super(props, content);
+        this.handleOnClick = this.handleOnClick.bind(this);
+    }
+    handleOnClick(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const {onPanelButtonClick} = this.props;
+        const {inputText} = this.refs;
+        if (onPanelButtonClick) {
+            onPanelButtonClick(inputText.getValue());
+        }
+    }
+``` 
+
