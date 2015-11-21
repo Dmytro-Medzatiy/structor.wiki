@@ -44,7 +44,11 @@ In this particular case of generator metadata consists of two parts: ***componen
 
 As we can see, a ***handlers*** section starts on `02` line. Handlers are responsible for handling events in React component, and here we can describe what handlers will have this component and what functions passed as properties to this component they will invoke.
 
-On the `03` line we can see a description of ***handleOnClick*** handler which has to call ***onPanelButtonClick*** function which was passed as the property to this component. Additionally, the function has one parameter which value will be taken from ***this.refs.inputText*** (in terms of React). So, the resulting source code of component will be following:
+On the `03` line we can see a description of ***handleOnClick*** handler which has to call ***onPanelButtonClick*** function which was passed as the property to this component. Additionally, the function has one parameter which value will be taken from ***this.refs.inputText*** (in terms of React). 
+
+The ***inputText*** ref is a reference to the child component which has ***ref*** property on `12` line. If you forget to assign a ref property to child component generator parser will throw an error and it is possible to fix immediately.
+
+The resulting source code of the handler will be the following:
 
 ```javascript
     constructor(props, content) {
@@ -61,4 +65,9 @@ On the `03` line we can see a description of ***handleOnClick*** handler which h
         }
     }
 ``` 
+
+Also, we can assign the handler to some of the properties of the component or its children. That was done in `21` line.
+In addition, generator intelligently gathers information about specified variables, and taking in account this information, generates canonical info about properties of the component.
+
+The final source code of the component will look like the following code:
 
