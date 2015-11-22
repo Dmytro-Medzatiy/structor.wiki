@@ -22,7 +22,12 @@ Now you can run it right from the command prompt.
 
     http://localhost:2222/structor
 
-Когда мы откроем данный адрес мы увидим страницу галереи опубликованных заготовок на StructorMarket. Выбираем из них bootstrap-prepack и нажимаем на опцию clone. Structor начнет процесс скачивания исходного кода из GitHub репозитория и после умпешной распаковки запустит инсталляцию зависимых node.js модулей приложения. Этот процесс достаточно длительный и может продолжаться до нескольких минут.
+Когда мы откроем данный адрес мы увидим страницу галереи опубликованных заготовок на StructorMarket. 
 
+<img src="https://raw.githubusercontent.com/ipselon/structor/master/images/screen-boilerplates-gallery.png" style="width: 100px;"></img>
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-boilerplates-gallery.png)
+
+Выбираем из них bootstrap-prepack и нажимаем на опцию clone. Structor начнет процесс скачивания исходного кода из GitHub репозитория и после умпешной распаковки запустит инсталляцию зависимых node.js модулей приложения. Этот процесс достаточно длительный и может продолжаться до нескольких минут.
 
 
