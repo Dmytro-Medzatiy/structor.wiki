@@ -1,6 +1,6 @@
 ### Intro
 
-I will explain how React components and Redux infrastructure for real-life application can be designed and created easily in Structor. And what features Structor offers in this regard. 
+I will explain how React components and Redux infrastructure for real life application can be designed and created easily in Structor. And what features Structor offers in this regard. 
 
 I’d like to give you a very practical example here. I’m going to create a simple component which fetches data from GitHub.
 
@@ -8,14 +8,183 @@ It is highly recommended to get familiar with React and Redux before continue re
 
 ### Set up environment
 
-Assuming that you already installed Structor. If not please install it form npm.
+Assuming that you have already installed Structor. If not, please install it from npm.
 
     npm i structor -g
 
-First of all we need to download a boilerplate for Web app from StructorMarket. To do this Structor offers a very convenient mechanism. We have to create an empty folder and go to this folder and start the buidler. 
+First of all, we need to download a boilerplate for Web app from StructorMarket. To do this Structor offers a very convenient mechanism. We have to create an empty folder and go to this folder, then start the builder. 
 
     mkdir structor-tutorial
     cd structor-tutorial
     structor
 
+Structor runs as an HTTP server on local machine. So we have to open its address in the browser. Here we can see a gallery of existing boilerplates. Choose bootstrap-prepack and start cloning process. 
 
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-boilerplates-gallery.png)
+
+It will take two or three minutes. After a while, the workspace is opened with the blank page where the only one component is.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-empty-page-after-first-start.png)
+
+That means Structor successfully downloaded the source code of the project and we can examine its structure using favourite development environment. 
+
+```
+.structor/
+build-conf/
+public/
+server/
+src/
+ |--client/
+ |--server/
+...
+README.md
+package.json
+server.js
+```
+
+* `.structor` folder is a metadata folder for Structor, you may read about its content in Wiki pages of bootstrap-prepack repo on GitHub.
+
+* `build-conf` has build configuration files.
+
+* `public` is an output folder for webpack which will build exported pages in the end.
+
+* `server` folder is here because bootstra-prepack has an example of back-end server which use this folder. We don’t need it in our application so far. We can delete it.
+
+* `src` folder includes sources for client and server parts of the application. We don’t need server part, so, delete it.
+
+* standard files for GitHub and npm. 
+
+* the last file is an Express server script which we will run after the final build of our application.
+
+As a final preparation of the source code before the design stage will be editing express server startup methods in `server.js` file. We have to remove methods of data reading from local files.
+
+```diff
+var fs = require('fs-extra');
+var path = require('path');
+var request = require('request');
+var express = require('express');
+var rewrite = require('express-urlrewrite');
+var bodyParser = require('body-parser');
+var serverAPI = require('./server/api');
+
+var app = express();
+
+app.set('port', (process.env.PORT || 3000));
+
+-serverAPI.setCurrentWorkingDirPath(path.join(__dirname, 'server'));
+-
+-app.get('/api/readData', function(req, res){
+-
+-    serverAPI.readDataFile()
+-        .then( function(response){
+-            response = response || {};
+-            res.send(response);
+-        })
+-        .catch( function(err){
+-            var errorMessage = err.message ? err.message : err;
+-            res.writeHead(500, errorMessage);
+-            res.end(errorMessage);
+-        });
+-
+-});
+-
+// Routes for real application with React-Router
+
+app.use('/resources', express.static(path.join(__dirname, 'public/resources')));
+app.use('/images', express.static(path.join(__dirname, 'public/images')));
+app.use(rewrite('/*', '/index.html'));
+app.use('/', express.static(path.join(__dirname, 'public')));
+
+app.listen(app.get('port'), function() {
+  console.log('Server started: http://localhost:' + app.get('port') + '/');
+});
+```
+
+Now is very important to get familiar with the structure of the source code of client part. Bootstrap-prepack is using Redux implementation of Flux architecture. So, it’s highly recommended to know how it works. Also, this is an important part of our tutorial because current prepack has source code generator which generates a number of files for Redux action creators along with reducers and other Redux stuff.
+
+```
+src/
+ |--client/
+     |--actions/
+     |--api/
+     |--assets/
+     |--components/
+     |--middleware/
+     |--reducers/
+     |--routes/
+     |--store/
+```
+
+* `actions` folder includes groups of action creators and action handlers (aka reducers). What is flux-standard-actions you may know visiting links you see now. All actions is listed in index.js file - this is needed by Redux container generator.
+
+* `api` folder holds files with API methods of our app.
+
+* `assets` folder is for CSS, fonts, and other styling and helpful stuff.
+
+* `components` folder has the source code of our components.
+
+* `middleware` contains Redux middleware files.
+
+* `reducers` folder contains only one file for the combining of root reducer from action handlers in actions folder.
+
+* `routes` is a place where Structor exports all pages components and routes configuration for react-router. We can delete it because Structor will create it while exporting.
+
+* `store` is intended to contain 2 files for Redux initial stage and store creator function.
+
+### Design stage
+
+There is a top toolbar with page controls and undo button in the top of Structor's workspace. Page controls allow to switch workspace to another page, add a new page or duplicate current one. Also, here you can change the width of the page’s viewport.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-pages-control.png)
+
+To explore all available components in the current project click on “plus” button on the left-side bar. There are groups of components on left-side panel. By clicking on a group’s label we open the list of components inside the group.
+
+When a component’s item is selected in the list, we can choose a variant of the component by clicking on its label or see a preview by clicking on external link sign.
+
+Selected component will be automatically copied into Structor’s clipboard. Structor uses copy & paste approach to place components on the page instead of drag & drop.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-available-componens.png)
+
+As far as we use Bootstrap framework, first of all, we have to put Grid component on the page. Select one of the predefined variants and replace existing h3 component on the page with Grid component in the clipboard. To do that we have to select h3 component on the page and choose option “Replace” from the component toolbar. 
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-replace-component.png)
+
+As you already saw, we need to select a component by clicking on it in order to manipulate it on the page. Also, if you have to select component which is not accessible to direct selection by clicking there is a breadcrumbs which helps to correct the selection.
+
+Now select the second Row in Grid component through the breadcrumbs and delete it by clicking on trash can button on the components toolbar. Additionally, you may use the keyboard shortcut and press Del or Backspace key. 
+
+About all Structor’s shortcuts read in Wiki pages on GitHub here: [Structor shortcuts](https://github.com/ipselon/structor/wiki/Structor-shortcuts).
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-breadcrumbs.png)
+
+Add a style to the Grid: marginTop with value 50px. In Structor we have two ways to add properties to the component. The first is to open options dialog and type props values in JSON format on the properties tab. 
+
+The second way to add or change props values is in using quick props panel. Click on the brush button on the left-side bar and a panel on the right side of the workspace will appear. On this panel you can see what properties already are set to component and consequently you can change them here. 
+
+Also, you can add new props here, click on the plus button and type the name of the property and its value. Here we can add properties which are object too. For example, set style marginTop here as well as we did it through the options dialog.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-set-props-qiuck-panel.png)
+
+Now let's make the current page more responsive to changing the page width. Left two Cols components in Row, except make them invisible while page has a small width. 
+
+To go faster use a tree view of the page’s structure. Click on the code button on the left-side bar and panel with a tree view will appear in the bottom of the workspace. Here we can select components as well as we are selecting them on the page or in the breadcrumbs.
+
+Find the first Col component in the Row and add className property using quick props panel. The same property I add to the third Col in the Row. Then delete Panel components in each column.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-tree-view-selection.png)
+
+And the last, we have to change the property of the middle column for small width. Then just check if it works - change the width of the page to some small value.
+
+From this point we can start compose UI for github data. 
+
+### UI composition
+
+We have a blueprint of UI where future components were outlined. As you can see, there are four components on the blueprint. The first is a form with two input elements and one button. The second is a table were github data will be presented. And the third and the fourth components are simple components which represent header and row in the table.
+
+![](https://github.com/ipselon/structor/blob/master/images/blueprint.png)
+
+According to the blueprint, we have to add something that will contain inputs and button. Place standard HTML form on the page instead of Panel in Col component, but let's do that in another way than you already did before. 
+
+When a component on the page is selected a toolbar appeared. On this toolbar you can see a set of buttons for quick adding new component relatively the selected one. So, we can add before or after selected, either as the first or as the last child. Also, we can wrap or replace selected component with a new one.
+
+Click on "Replace" button and an input field will appear in which you can type the name of required component. And if you press the return button and there is such a name in the list of available components, a new component will be added to the page instead of selected one.
