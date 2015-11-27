@@ -40,6 +40,8 @@ Here is the resulting JSON of this request. We need only three attributes: name 
 
 In the blueprint we see two containers the form and the table view, and two simple components: the table header and the table row.
 
+So, the data flow is following: user enters the name of owner into the input element and click on the button. An action fetches the data from GitHub and returns the list of records with 3 columns. Resulting list rendered in the table view.
+
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/blueprint.png)
 
 Let’s start from creating simple React components, which are not connected to Redux. 
@@ -163,4 +165,3 @@ export default GitHubRepoListHeader;
 Now we can save the source code. After a while component will be compiled by webpack and Structor will include it into the list of available components along with its group. And we can see that combination of our components on the page became GitHubRepoListHeader component. 
 
 #### GitHubRepoListRow
-
