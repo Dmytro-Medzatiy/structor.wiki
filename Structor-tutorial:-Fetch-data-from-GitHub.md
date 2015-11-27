@@ -1,8 +1,8 @@
 ### Intro
 
-I will explain how React components and Redux infrastructure for real life application can be designed and created easily in Structor. And what features Structor offers in this regard. 
+Here you can learn how React components and Redux infrastructure for real life application can be designed and created easily in Structor. And what features Structor offers in this regard. 
 
-I’d like to give you a very practical example here. I’m going to create a simple component which fetches data from GitHub.
+I’d like to give you a very practical example here. We're going to create a simple component which fetches data from GitHub.
 
 It is highly recommended to get familiar with React and Redux before continue reading this tutorial.
 
@@ -48,7 +48,7 @@ server.js
 
 * `public` is an output folder for webpack which will build exported pages in the end.
 
-* `server` folder is here because bootstra-prepack has an example of back-end server which use this folder. We don’t need it in our application so far. We can delete it.
+* `server` folder is here because bootstrap-prepack has an example of back-end server which use this folder. We don’t need it in our application so far. We can delete it.
 
 * `src` folder includes sources for client and server parts of the application. We don’t need server part, so, delete it.
 
@@ -100,7 +100,7 @@ app.listen(app.get('port'), function() {
 });
 ```
 
-Now is very important to get familiar with the structure of the source code of client part. Bootstrap-prepack is using Redux implementation of Flux architecture. So, it’s highly recommended to know how it works. Also, this is an important part of our tutorial because current prepack has source code generator which generates a number of files for Redux action creators along with reducers and other Redux stuff.
+Now is very important to get familiar with the structure of the source code of client part. Bootstrap-prepack is using Redux implementation of Flux architecture, so, it’s highly recommended to know how it works. Also, this is an important part of our tutorial because current prepack has source code generator which generates a number of files for Redux action creators along with reducers and other Redux stuff.
 
 ```
 src/
@@ -115,7 +115,7 @@ src/
      |--store/
 ```
 
-* `actions` folder includes groups of action creators and action handlers (aka reducers). What is flux-standard-actions you may know visiting links you see now. All actions is listed in index.js file - this is needed by Redux container generator.
+* `actions` folder includes groups of action creators and action handlers (aka reducers). What is flux-standard-actions you may know visiting these links [redux-actions](https://github.com/acdlite/redux-actions), [redux-promise](https://github.com/acdlite/redux-promise) . All actions are listed in index.js file - this is needed by Redux container generator.
 
 * `api` folder holds files with API methods of our app.
 
@@ -179,7 +179,7 @@ From this point we can start compose UI for github data.
 
 ### UI composition
 
-We have a blueprint of UI where future components were outlined. As you can see, there are four components on the blueprint. The first is a form with two input elements and one button. The second is a table were github data will be presented. And the third and the fourth components are simple components which represent header and row in the table.
+We have a blueprint of UI where future components were outlined. As you can see, there are four components on the blueprint. The first is a form, the second is a table were github data will be presented. The third and the fourth components are simple components which represent header and row in the table.
 
 ![](https://github.com/ipselon/structor/blob/master/images/blueprint.png)
 
@@ -188,3 +188,25 @@ According to the blueprint, we have to add something that will contain inputs an
 When a component on the page is selected a toolbar appeared. On this toolbar you can see a set of buttons for quick adding new component relatively the selected one. So, we can add before or after selected, either as the first or as the last child. Also, we can wrap or replace selected component with a new one.
 
 Click on "Replace" button and an input field will appear in which you can type the name of required component. And if you press the return button and there is such a name in the list of available components, a new component will be added to the page instead of selected one.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-quick-add-component.png)
+
+Put a Grid component with two columns in the empty form. And delete not necessary panels from columns. Then place a Bootstrap Input component into the first Col. 
+
+And now we have to learn how to copy components. In order to copy a component, select it and choose copy button from the toolbar. Now component copied into the clipboard.
+
+It is worth to explain that when clipboard contains a component all buttons in the toolbar are changed and execute different pasting actions. You can clear clipboard or execute paste action and the toolbar will be changed back.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-copied-in-clipboard.png)
+
+So, select the column and choose insert into as the first element. Now input is copied. All manipulation you can do using keyboard shortcuts.
+
+I think that you already learned enough to understand how to compose and manipulate components in Structor. That’s why you have to compose without directives here. I need to say that in the final composition the form will have only one input field and the table will have only three columns.
+
+In addition, I want to say that every component or composition of components on the page can be saved as a variant of root component. So, you may create your own templates of compositions and reuse them.
+
+Here is the final composition of UI:
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-final-composition.png)
+
+Now we have to create a real React components connected with Redux. How to do this read in the second part of this tutorial.
