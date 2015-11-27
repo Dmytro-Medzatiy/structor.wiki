@@ -164,4 +164,6 @@ export default GitHubRepoListHeader;
 
 Now we can save the source code. After a while component will be compiled by webpack and Structor will include it into the list of available components along with its group. And we can see that combination of our components on the page became GitHubRepoListHeader component. 
 
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-part2-generate-header-5.png)
+
 #### GitHubRepoListRow
