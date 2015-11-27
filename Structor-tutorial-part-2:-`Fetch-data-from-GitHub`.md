@@ -167,3 +167,99 @@ Now we can save the source code. After a while component will be compiled by web
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-part2-generate-header-5.png)
 
 #### GitHubRepoListRow
+
+```diff
+{
+    "component": {
+        "handlers": {
+-            "handleOnClick": "(e) => {}",
+-            "handleOnChange": "() => {}"
+        }
+    },
+    "render": {
+        "type": "tr",
+        "children": [
+            {
+                "type": "td",
+                "children": [
+                    {
+                        "type": "span",
+-                        "text": "name",
++                        "text": "$item.name",
+                        "props": {}
+                    }
+                ],
+                "props": {}
+            },
+            {
+                "type": "td",
+                "children": [
+                    {
+                        "type": "span",
+-                        "text": "star_gathers",
++                        "text": "$item.stargathers_count",
+                        "props": {}
+                    }
+                ],
+                "props": {}
+            },
+            {
+                "type": "td",
+                "children": [
+                    {
+                        "type": "span",
+-                        "text": "open_issues",
++                        "text": "$item.open_issues_count",
+                        "props": {}
+                    }
+                ],
+                "props": {}
+            }
+        ],
+        "props": {}
+    }
+}
+```
+
+```javascript
+import React, { Component, PropTypes } from 'react';
+
+class GitHubRepoListRow extends Component {
+
+    constructor(props, content) {
+        super(props, content);
+    }
+
+    render() {
+        const {item} = this.props;
+        return (<tr {...this.props}>
+                    <td>
+                        <span>{ item.name }</span>
+                    </td>
+                    <td>
+                        <span>{ item.stargathers }</span>
+                    </td>
+                    <td>
+                        <span>{ item.open }</span>
+                    </td>
+                </tr>
+            );
+    }
+}
+GitHubRepoListRow.defaultProps = {
+    item: {
+        name: 'name',
+        stargathers: 'star_gathers',
+        open: 'open_issues'
+    }
+};
+GitHubRepoListRow.propTypes = {
+    item: PropTypes.shape({
+        name: PropTypes.string,
+        stargathers: PropTypes.string,
+        open: PropTypes.string
+    })
+};
+
+export default GitHubRepoListRow;
+```
