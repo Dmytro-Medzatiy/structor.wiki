@@ -263,3 +263,43 @@ GitHubRepoListRow.propTypes = {
 
 export default GitHubRepoListRow;
 ```
+
+
+```json5
+{
+    "component": {
+        "stateToProps": "",
+        "handlers": {
+            "componentWillReceiveProps": "(nextProps) => {}",
+            "componentWillUpdate": "(nextProps, nextState) => {}",
+            "componentDidMount": "() => {}"
+        },
+        "reducerRoot": "gitHubRepoList"
+    },
+    "render": {
+        "type": "Table",
+        "children": [
+            {
+                "type": "GitHubRepoListHeader",
+                "props": {}
+            },
+            {
+                "type": "tbody",
+                "children": [
+                    {
+                        "type": "GitHubRepoListRow",
+                        "props": {}
+                    }
+                ],
+                "props": {}
+            }
+        ],
+        "props": {
+            "striped": true,
+            "bordered": false,
+            "condensed": false,
+            "hover": true
+        }
+    }
+}
+```
