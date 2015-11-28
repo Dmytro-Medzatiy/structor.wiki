@@ -168,6 +168,18 @@ Now we can save the source code. After a while component will be compiled by web
 
 #### GitHubRepoListRow
 
+One more simple component is left. We have to repeat the procedure: select table row and choose “Generate source code” in the dropdown menu. 
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-part2-table-row-generate-1.png)
+
+Select the group which we already created, and component name will be “GitHubRepoListRow”.
+
+But in this case, we need to enter some metadata variables in order to have a component with properties. 
+
+This component will have a shaped property item: it means that owner component will pass an object, but Row component will parse it and pick named fields from passed object.
+
+Let’s find a component in the model which is responsible for text presentation in the first column and set the text field value to `$item.name`, the next text value set to `$item.stargathers`, and the last to `$item.open`.
+
 ```diff
 {
     "component": {
@@ -197,7 +209,7 @@ Now we can save the source code. After a while component will be compiled by web
                     {
                         "type": "span",
 -                        "text": "star_gathers",
-+                        "text": "$item.stargathers_count",
++                        "text": "$item.stargathers",
                         "props": {}
                     }
                 ],
@@ -209,7 +221,7 @@ Now we can save the source code. After a while component will be compiled by web
                     {
                         "type": "span",
 -                        "text": "open_issues",
-+                        "text": "$item.open_issues_count",
++                        "text": "$item.open",
                         "props": {}
                     }
                 ],
@@ -220,6 +232,8 @@ Now we can save the source code. After a while component will be compiled by web
     }
 }
 ```
+
+In the next step we see that the generator added to the component shaped propery `item`
 
 ```javascript
 import React, { Component, PropTypes } from 'react';
@@ -264,17 +278,35 @@ GitHubRepoListRow.propTypes = {
 export default GitHubRepoListRow;
 ```
 
+Click save, and Structor will add new component to the list.
 
-```json5
+#### GitHubRepoList
+
+Now is time to create components connected to Redux. The first will be a list of GitHub data records. 
+
+Select Table component on the page and start generate component. Put this component in the same group. And the name of this component will be “GitHubRepoList”. Unlike previous two, this component will be created by the generator for Redux smart components.
+
+In the metadata for this generator we see the same sections and the same structure of component model. All of the types of meta variables are working here too. Despite of this, this generator is a lot more power than previous. 
+
+First of all, this component will be connected to a part of the Redux state. Consequently, we need to define fields of the state to which the component will be connected. In order to do this enter into section “stateToProps” all fields of the state utilising the form of the restructuring assignment syntax.
+
+The restructuring has to start from the root and we will have the following structure: githubData: { list }. Such a structure is missing from the Redux initial state, but, the generator will add it in the  corresponding file.
+
+Due to that the component will not receive any events, I will remove all handlers and reducerRoot field. Later I will explain their purpose.
+
+Because of the list is an array of records and to reduce the amount of code I need to write manually, I want to scaffold the loop in which rows will be added to the table. This can be done by adding "var" field to the meta model of the GitHubRepoListRow component. “var” field will have a name of the local variable and an extension which tells the generator to traverse through the list.
+
+```diff
 {
     "component": {
-        "stateToProps": "",
+-        "stateToProps": "",
++        "stateToProps": "{ githubData: { list } }",
         "handlers": {
-            "componentWillReceiveProps": "(nextProps) => {}",
-            "componentWillUpdate": "(nextProps, nextState) => {}",
-            "componentDidMount": "() => {}"
+-            "componentWillReceiveProps": "(nextProps) => {}",
+-            "componentWillUpdate": "(nextProps, nextState) => {}",
+-            "componentDidMount": "() => {}"
         },
-        "reducerRoot": "gitHubRepoList"
+-        "reducerRoot": "gitHubRepoList"
     },
     "render": {
         "type": "Table",
@@ -285,6 +317,7 @@ export default GitHubRepoListRow;
             },
             {
                 "type": "tbody",
++               "var": "listItems_map$list",
                 "children": [
                     {
                         "type": "GitHubRepoListRow",
@@ -303,6 +336,14 @@ export default GitHubRepoListRow;
     }
 }
 ```
+
+The output of the generator is 5 different files. The first is the component’s file, the second is the initial state definition, the third action creators and action handlers file, the forth action creators index file, and the fifth root reducer file.
+
+In this case the generator will create only the source code of component and will modify the initial state by adding to it missing fields structure.
+
+
+
+* Component's source code
 
 ```javascript
 import React, { Component, PropTypes } from 'react';
@@ -356,6 +397,8 @@ function mapStateToProps(state) {
 export default connect(mapStateToProps)(GitHubRepoList);
 ```
 
+* Initial state source
+
 ```javascript
 export default {
     githubData: {
@@ -363,3 +406,77 @@ export default {
     }
 };
 ```
+
+If we take a look on the source code of the component we will see that this is scaffold of vanilla Redux container. Of cause, it needs some fixing, but we can provide it after the source code will be saved.
+
+We have to add property assignment to the list item in the loop, and change rendered component when the list is empty. After compiling we can see that component is changed.
+
+```javascript
+import React, { Component, PropTypes } from 'react';
+import { connect } from 'react-redux';
+import { Table } from 'react-bootstrap';
+import GitHubRepoListHeader from '../../components/GitHubRepo/GitHubRepoListHeader.jsx';
+import GitHubRepoListRow from '../../components/GitHubRepo/GitHubRepoListRow.jsx';
+
+class GitHubRepoList extends Component {
+
+    constructor(props, content) {
+        super(props, content);
+    }
+
+    render() {
+        const {list} = this.props;
+        let listItems;
+        if (list && list.length > 0) {
+            listItems = list.map((item, index) => {
+                return (<tbody key={ index }>
+                            <GitHubRepoListRow item={ item } />
+                        </tbody>
+                    );
+            })
+        } else {
+            listItems = (<tbody>
+                             <tr><td>Empty</td></tr>
+                         </tbody>
+            );
+        }
+        return (<Table
+                       {...this.props}
+                       striped={ true }
+                       bordered={ false }
+                       condensed={ false }
+                       hover={ true }>
+                    <GitHubRepoListHeader />
+                    { listItems }
+                </Table>
+            );
+    }
+}
+function mapStateToProps(state) {
+    const {githubData: {list}} = state;
+    return {
+        list
+    };
+
+}
+
+export default connect(mapStateToProps)(GitHubRepoList);
+```
+
+Let’s switch to the text editor and check if the component is connected to the initial state. We can add some records into the initial list. Add two different records with different values.
+
+```diff
+export default {
+    githubData: {
+-       list: null
++       list: [
++           {name: 'undef 1', stargathers: -1, open: -1},
++           {name: 'undef 99', stargathers: -99, open: -99}
++       ]
++   }
+};
+```
+
+To see changes you have to reload the current page. In case when the initial state is changed, hot reloading doesn’t work.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-part2-table-generate-finish.png)
