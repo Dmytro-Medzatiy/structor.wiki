@@ -480,3 +480,476 @@ export default {
 To see changes you have to reload the current page. In case when the initial state is changed, hot reloading doesn’t work.
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-part2-table-generate-finish.png)
+
+#### GitHubRepoForm
+
+The last component is left to create - a form for requesting the data from GitHub. 
+
+Let’s select "form" component, then choose "Generate source code". The group will be the same again, and the name will be "GitHubRepoForm".
+
+Choose the generator for Redux container.
+
+As we already know, section "component" contains a description of handlers. Handler’s metadata gives the instructions to the generator in the form of arrow function about action creators which will be dispatched when handler is invoked. 
+
+Form component will have only one handler with name "handleFetch" and action creator for fetching data will have name "fetchGitHubData" with not parameters so far.
+
+As you see action creators can be written in the form of a function call: name of the functions corresponds to the name of action creator, if there are arguments they will be used as parameters in action creator signature.
+
+Speaking abut parameters, we need one argument in action creator function. This should be the value of the input element on the form.
+
+We can obtain the value of input only through the reference, and metadata has such a variable type for children components. If I define a "ref" property in the model of Input component I can refer to its name in the signature of action creator using "$" sign.
+
+In terms of Redux, all reducers have to return the part of the state for which they are responsible. In our case reducer, which will be generated along with the action creator, has to return a node which belongs to the root of the state. Name of this node should be defined in "reducerRoot" field in metadata. "githubData" root node was already added to the state during List component generation. So, put this name in "reducerRoot".
+
+Finally, we need to link this handler to the "onClick" property of Button component. This property will have a reference to "handleFetch" handler. 
+
+```diff
+{
+    "component": {
+        "stateToProps": "",
+        "handlers": {
+-            "componentWillReceiveProps": "(nextProps) => {}",
+-            "componentWillUpdate": "(nextProps, nextState) => {}",
+-            "componentDidMount": "() => {}"
++            "handleFetch": "(e) => { fetchGitHubData($inputText.getValue()) }"
+        },
+-        "reducerRoot": "gitHubRepoForm"
++        "reducerRoot": "githubData"
+    },
+    "render": {
+        "type": "form",
+        "children": [
+            {
+                "type": "Grid",
+                "children": [
+                    {
+                        "type": "Row",
+                        "children": [
+                            {
+                                "type": "Col",
+                                "children": [
+                                    {
+                                        "type": "Input",
+                                        "props": {
+                                            "type": "text",
++                                           "ref": "inputText",
+                                            "hasFeedback": true,
+                                            "placeholder": "Owner name"
+                                        }
+                                    }
+                                ],
+                                "props": {
+                                    "xs": 8,
+                                    "md": 8,
+                                    "sm": 8,
+                                    "lg": 8
+                                }
+                            },
+                            {
+                                "type": "Col",
+                                "children": [
+                                    {
+                                        "type": "Button",
+                                        "children": [
+                                            {
+                                                "type": "span",
+                                                "text": "Fetch data",
+                                                "props": {}
+                                            }
+                                        ],
+                                        "props": {
+-                                            "bsStyle": "primary"
++                                            "bsStyle": "primary",
++                                            "onClick": "$handleFetch"
+                                        }
+                                    }
+                                ],
+                                "props": {
+                                    "xs": 4,
+                                    "md": 4,
+                                    "sm": 4,
+                                    "lg": 4
+                                }
+                            }
+                        ],
+                        "props": {}
+                    }
+                ],
+                "props": {
+                    "fluid": true
+                }
+            }
+        ],
+        "props": {}
+    }
+}
+```
+
+Now if we click the next button will see the result. In the result we see 5 files:
+
+* Component source code
+
+```javascript
+import React, { Component, PropTypes } from 'react';
+import { connect } from 'react-redux';
+import { Grid, Row, Col, Button, Input } from 'react-bootstrap';
+import { fetchGitHubData } from '../../actions/index.js';
+
+class GitHubRepoForm extends Component {
+
+    constructor(props, content) {
+        super(props, content);
+        this.handleFetch = this.handleFetch.bind(this);
+    }
+    handleFetch(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const {dispatch} = this.props;
+        const {inputText} = this.refs;
+        dispatch(fetchGitHubData(inputText.getValue()));
+    }
+
+    render() {
+        return (<form {...this.props}>
+                    <Grid fluid={ true }>
+                        <Row>
+                            <Col
+                                 xs={ 8 }
+                                 md={ 8 }
+                                 sm={ 8 }
+                                 lg={ 8 }>
+                                <Input
+                                       type="text"
+                                       ref="inputText"
+                                       hasFeedback={ true }
+                                       placeholder="Owner name" />
+                            </Col>
+                            <Col
+                                 xs={ 4 }
+                                 md={ 4 }
+                                 sm={ 4 }
+                                 lg={ 4 }>
+                                <Button
+                                        bsStyle="primary"
+                                        onClick={ this.handleFetch }>
+                                    <span>Fetch data</span>
+                                </Button>
+                            </Col>
+                        </Row>
+                    </Grid>
+                </form>
+            );
+    }
+}
+export default connect()(GitHubRepoForm);
+```
+
+* Initial state source
+
+```javascript
+export default {
+    githubData: {
+        list: [
+            {name: 'undef 1', stargathers: -1, open: -1},
+            {name: 'undef 99', stargathers: -99, open: -99}
+        ]
+    }
+};
+```
+
+* Action creators and actions handler
+
+```javascript
+import { createAction, handleActions } from '../reduxActionsSequence';
+
+const FETCH_GIT_HUB_DATA = 'FETCH_GIT_HUB_DATA';
+
+export const fetchGitHubData = createAction(FETCH_GIT_HUB_DATA, inputText => {
+    return {};
+});
+
+export default handleActions({
+
+    [FETCH_GIT_HUB_DATA]: (state, action) => {
+        state = Object.assign({}, state, {
+            result: action.payload
+        });
+        return state;
+    }
+
+}, {});
+```
+
+* Action creators index
+
+```javascript
+export { fetchGitHubData } from './GitHubRepo/GitHubRepoFormActions.js';
+```
+
+* Reducers index
+
+```javascript
+import gitHubRepoFormReducer from '../actions/GitHubRepo/GitHubRepoFormActions.js';
+import { combineReducers } from 'redux';
+const rootReducer = combineReducers({
+    githubData: gitHubRepoFormReducer
+});
+export default rootReducer;
+```
+
+If we review the code of action creator, we will see that action creator and its reducer is coupled in one file. The generator uses [redux-actions](https://github.com/acdlite/redux-actions) lib for action creators and reducers.
+
+But, we need async actions. The generator has extensions for such reducers. We have to go back and change metadata.
+
+The generator will use [redux-promise](https://github.com/acdlite/redux-promise) library for async behaviour of reducer. So, to tell the generator about asynchronous processing of actions add the extension to the name of action creator in the handler definition.
+
+If we have async behaviour, we need to get information about different stages of action from the state. That’s why, add to this component a mapping to a new structure from the state: "fetching: { status, statusText }", which will indicate the status of the HTTP request.
+
+According to the status property our Button will have the corresponding label: "Fetch data" or "Loading…", or "Error". So, define for Button component a scaffold of the local variable inside a conditional expression.
+
+```diff
+{
+    "component": {
+-        "stateToProps": "",
++        "stateToProps": "{ githubData: { fetching: { status, statusText } }}",
+        "handlers": {
+-            "componentWillReceiveProps": "(nextProps) => {}",
+-            "componentWillUpdate": "(nextProps, nextState) => {}",
+-            "componentDidMount": "() => {}"
+-            "handleFetch": "(e) => { fetchGitHubData($inputText.getValue()) }"
++            "handleFetch": "(e) => { fetchGitHubData_async($inputText.getValue()) }"
+        },
+-        "reducerRoot": "gitHubRepoForm"
++        "reducerRoot": "githubData"
+    },
+    "render": {
+        "type": "form",
+        "children": [
+            {
+                "type": "Grid",
+                "children": [
+                    {
+                        "type": "Row",
+                        "children": [
+                            {
+                                "type": "Col",
+                                "children": [
+                                    {
+                                        "type": "Input",
+                                        "props": {
+                                            "type": "text",
++                                           "ref": "inputText",
+                                            "hasFeedback": true,
+                                            "placeholder": "Owner name"
+                                        }
+                                    }
+                                ],
+                                "props": {
+                                    "xs": 8,
+                                    "md": 8,
+                                    "sm": 8,
+                                    "lg": 8
+                                }
+                            },
+                            {
+                                "type": "Col",
+                                "children": [
+                                    {
+                                        "type": "Button",
++                                       "var": "buttonElement_if$status",
+                                        "children": [
+                                            {
+                                                "type": "span",
+                                                "text": "Fetch data",
+                                                "props": {}
+                                            }
+                                        ],
+                                        "props": {
+-                                            "bsStyle": "primary"
++                                            "bsStyle": "primary",
++                                            "onClick": "$handleFetch"
+                                        }
+                                    }
+                                ],
+                                "props": {
+                                    "xs": 4,
+                                    "md": 4,
+                                    "sm": 4,
+                                    "lg": 4
+                                }
+                            }
+                        ],
+                        "props": {}
+                    }
+                ],
+                "props": {
+                    "fluid": true
+                }
+            }
+        ],
+        "props": {}
+    }
+}
+```
+
+Generate source code again. And we see that sources of the component, actions, and the initial state are changed.
+
+* Component source
+
+```javascript
+import React, { Component, PropTypes } from 'react';
+import { connect } from 'react-redux';
+import { Grid, Row, Col, Button, Input } from 'react-bootstrap';
+import { fetchGitHubData } from '../../actions/index.js';
+
+class GitHubRepoForm extends Component {
+
+    constructor(props, content) {
+        super(props, content);
+        this.handleFetch = this.handleFetch.bind(this);
+    }
+    handleFetch(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const {dispatch} = this.props;
+        const {inputText} = this.refs;
+        dispatch(fetchGitHubData(inputText.getValue()));
+    }
+
+    render() {
+        const {status, statusText} = this.props;
+        let buttonElement = null;
+        if (status === true) {
+            buttonElement = (<Button
+                                     bsStyle="primary"
+                                     onClick={ this.handleFetch }>
+                                 <span>Fetch data</span>
+                             </Button>
+            );
+        } else {
+            buttonElement = (<Button
+                                     bsStyle="primary"
+                                     onClick={ this.handleFetch }>
+                                 <span>Fetch data</span>
+                             </Button>
+            );
+        }
+        return (<form {...this.props}>
+                    <Grid fluid={ true }>
+                        <Row>
+                            <Col
+                                 xs={ 8 }
+                                 md={ 8 }
+                                 sm={ 8 }
+                                 lg={ 8 }>
+                                <Input
+                                       type="text"
+                                       ref="inputText"
+                                       hasFeedback={ true }
+                                       placeholder="Owner name" />
+                            </Col>
+                            <Col
+                                 xs={ 4 }
+                                 md={ 4 }
+                                 sm={ 4 }
+                                 lg={ 4 }>
+                                { buttonElement }
+                            </Col>
+                        </Row>
+                    </Grid>
+                </form>
+            );
+    }
+}
+function mapStateToProps(state) {
+    const {githubData: {fetching: {status, statusText}}} = state;
+    return {
+        status,
+        statusText
+    };
+
+}
+
+export default connect(mapStateToProps)(GitHubRepoForm);
+```
+
+* Initial state
+
+```javascript
+export default {
+    githubData: {
+        list: [
+            {
+                name: 'undef 1',
+                stargathers: -1,
+                open: -1
+            },
+            {
+                name: 'undef 99',
+                stargathers: -99,
+                open: -99
+            }
+        ],
+        fetching: {
+            status: null,
+            statusText: null
+        }
+    }
+};
+```
+
+* Action creator and action handler source
+
+```javascript
+import { createAction, handleActions } from '../reduxActionsSequence';
+
+const FETCH_GIT_HUB_DATA = 'FETCH_GIT_HUB_DATA';
+
+export const fetchGitHubData = createAction(FETCH_GIT_HUB_DATA, inputText => {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve({});
+        }, 3000);
+    });
+});
+
+export default handleActions({
+
+    [FETCH_GIT_HUB_DATA]: {
+        start(state, action) {
+            state = Object.assign({}, state, {
+                status: {
+                    code: 'start',
+                    text: 'Started'
+                },
+                result: null
+            });
+            return state;
+        },
+        next(state, action) {
+            state = Object.assign({}, state, {
+                status: {
+                    code: 'done',
+                    text: 'Completed successfully'
+                },
+                result: action.payload
+            });
+            return state;
+        },
+        throw(state, action) {
+            state = Object.assign({}, state, {
+                status: {
+                    code: 'error',
+                    text: 'Completed with error: ' + action.payload
+                },
+                result: null
+            });
+            return state;
+        }
+    }
+
+}, {});
+```
+
+
+
