@@ -12,13 +12,13 @@ Assuming that you have already installed Structor. If not, please install it fro
 
     npm i structor -g
 
-First of all, we need to download a boilerplate for our Web app from StructorMarket. Structor offers a very convenient mechanism for doing this. We have to create an empty folder and navigate into it, then start the builder. 
+First of all, we need to download a boilerplate for our Web app from [Structor Market](http://helmetrex.com). Structor offers a very convenient mechanism for doing this. We have to create an empty folder and navigate into it, then start the builder. 
 
     mkdir structor-tutorial
     cd structor-tutorial
     structor
 
-Structor runs as an HTTP server on local machine. So we have to open its address in the browser. Here we can see a gallery of existing boilerplates. Choose bootstrap-prepack and start a cloning process. 
+Structor runs as an HTTP server on local machine. So we have to open its address in the browser. Here we can see a gallery of existing boilerplates. Choose [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack) and start a cloning process. 
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-boilerplates-gallery.png)
 
@@ -42,7 +42,7 @@ package.json
 server.js
 ```
 
-* `.structor` folder is a metadata folder for Structor, you may read about its content in Wiki pages of bootstrap-prepack repo on GitHub.
+* `.structor` folder is a metadata folder for Structor, you may read about its [content](https://github.com/ipselon/bootstrap-prepack/wiki/The-source-code-structure) in Wiki pages of bootstrap-prepack repo on GitHub.
 
 * `build-conf` has build configuration files.
 
