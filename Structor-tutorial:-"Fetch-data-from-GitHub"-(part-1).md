@@ -1,10 +1,12 @@
 ### Intro
 
-Here you can find how React components and Redux infrastructure can be designed and created easily in Structor for real life application. And what features are offered by Structor for this purpose. 
+Here you can find how React components and Redux infrastructure can be designed and created easily in Structor for real life Web Application. And what features are offered by Structor for this purpose. 
 
 I’d like to give you a very practical example here. We're going to create a simple component which fetches data from GitHub.
 
 It is highly recommended to get familiar with React and Redux before continue reading this tutorial.
+
+In addition, you may watch [a video for this tutorial here.](https://www.youtube.com/watch?v=AY65e6Ry_rY)
 
 ### Set up environment
 
