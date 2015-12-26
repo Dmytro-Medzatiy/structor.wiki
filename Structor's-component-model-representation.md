@@ -1,6 +1,6 @@
 ### Component model
 
-To understand how Structor composes components on a page we need to get familiar with Structor's component model representation. The page in Structor is a tree of components which is described in JSON format with very simple structure.
+To understand how Structor composes components on a page we need to get familiar with Structor's component model representation. The page in Structor is a tree of components described in JSON format with a very simple structure.
 
 ```json5
 01  "type": "Panel",
@@ -29,18 +29,18 @@ To understand how Structor composes components on a page we need to get familiar
 24  ]
 ```
 
-The ***type*** field tells what React component should be rendered. In `01` line of the model we can see that type has ***Panel*** value. ***Panel*** is a one of the components from React Bootstrap library, and Structor has to have a reference of this component in its index file. Each of the projects boilerplates has its own set of components which listed in the index file in meta folder of the project `.structor/src/index.js`. To have an ability to use some third-party component, which was not generated in Structor, you have to include a component's reference into this index file here.
+The ***type*** field tells which React component should be rendered. In line `01` of the model we can see that type has a value of ***Panel***. ***Panel*** is a one of the components from React Bootstrap library, and Structor has to have a reference of this component in its index file. Each of the project's boilerplates has its own set of components listed in the index file in meta folder of the project `.structor/src/index.js`. To have an ability to use some third-party component, which was not generated in Structor, you have to include a component's reference into this index file.
 
-In `02` line a ***children*** array includes all nested components of the ***Panel***. So, we can see the following tree of components which is held by ***Panel*** :
+In line `02` a ***children*** array includes all nested components of the ***Panel***. So, we can see the following tree of components which is held by ***Panel*** :
 
     Panel
     |--Input
     |--Button
         |--span
 
-The ***props*** object field on `05` line represents properties passed to React component. Due to using JSON format for model representation we can pass only text, number, boolean, array, or object values. But, this limitation concerns with props in Structor model, not properties of React components at all.
+The ***props*** object field on line `05` represents properties passed to the React component. Due to using JSON format for model representation we can pass only text, number, boolean, array, or object values. But, this limitation concerns with props in Structor model, not properties of React components at all.
 
-One more field ***text*** is devoted for setting inner HTML text of component. Only a few components can have this field in their models: ***span***, ***strong***, ***smal*** and others.
+One more field ***text*** is devoted for setting inner HTML text of component. Only a few components can have this field in their models: ***span***, ***strong***, ***small*** and others.
 
-The understanding of the component model structure will allow you to generate the source code of composed components efficiently. Consequently, the generation of the scaffold for component and it's dependent modules will dramatically decrease the time you spend on the development process. As an example of how to generate a source code of component see generators description in [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack/wiki/Generators-metadata-overview) boilerplate.
+The understanding of the component model structure will allow you to generate the source code of composed components efficiently. Consequently, the generation of the scaffold for component and its dependent modules will dramatically decrease the time you spend on the development process. As an example of how to generate source code of a component see generators description [here](https://github.com/ipselon/structor/wiki/Generators-metadata-overview).
 
