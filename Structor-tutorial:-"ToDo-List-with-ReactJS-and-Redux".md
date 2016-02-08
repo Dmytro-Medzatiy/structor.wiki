@@ -1,2 +1,29 @@
 ### Structor tutorial: "ToDo List with ReactJS and Redux"
 
+### Intro
+
+Here you can find how React components and Redux infrastructure can be designed and created easily in Structor for simple example - ***Todo List***.
+
+We're going to create a simple component which is a classic ***Todo List*** with filters.
+
+It is highly recommended to get familiar with React and Redux before continue reading this tutorial.
+
+In addition, you may watch [a video for this tutorial here.](https://youtu.be/PggnIYdaJFI?list=PLAcaUOtEwjoR_U6eE2HQEXwkefeVESix1)
+
+### Set up environment
+
+Assuming that you have already installed Structor. If not, please install it from npm.
+
+    npm i structor -g
+
+First of all, we need to download a boilerplate for our Web app from [Structor Market](http://helmetrex.com). Structor offers a very convenient mechanism for doing this. We have to create an empty folder and navigate into it, then start the builder. 
+
+    mkdir structor-tutorial
+    cd structor-tutorial
+    structor
+
+Structor runs as an HTTP server on local machine. So we have to open its address in the browser. Here we can see a gallery of existing boilerplates. Choose [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack) and start a cloning process. 
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-boilerplates-gallery.png)
+
+It will take two or three minutes. After a while, the workspace is opened with a blank page where the only one component exists.
