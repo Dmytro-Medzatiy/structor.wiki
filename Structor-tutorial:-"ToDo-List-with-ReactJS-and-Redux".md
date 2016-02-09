@@ -38,4 +38,4 @@ The second one - download [bootstrap-prepack](https://api.github.com/repos/ipsel
 
     structor
 
-Structor runs as an HTTP server on local machine. Open your browser and enter '''localhost:2222/structor'''
+Structor runs as an HTTP server on local machine. Open your browser and enter  the address 'localhost:2222/structor'
