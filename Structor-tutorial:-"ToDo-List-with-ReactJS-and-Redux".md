@@ -16,14 +16,22 @@ Assuming that you have already installed Structor. If not, please install it fro
 
     npm i structor -g
 
-First of all, we need to download a boilerplate for our Web app from [Structor Market](http://helmetrex.com). Structor offers a very convenient mechanism for doing this. We have to create an empty folder and navigate into it, then start the builder. 
+First of all, we need to download a boilerplate for our Web app from [Structor Market](http://helmetrex.com). Structor offers two convenient mechanisms for doing this. 
+
+The first one - create an empty folder and navigate into it, then start the builder. 
 
     mkdir structor-tutorial
     cd structor-tutorial
     structor
 
-Structor runs as an HTTP server on local machine. So we have to open its address in the browser. Here we can see a gallery of existing boilerplates. Choose [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack) and start a cloning process. 
+Structor runs as an HTTP server on local machine. So we have to open its address in the browser. Choose [bootstrap-prepack](https://github.com/ipselon/bootstrap-prepack) and start a cloning process. 
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-boilerplates-gallery.png)
 
 It will take two or three minutes. After a while, the workspace is opened with a blank page where the only one component exists.
+
+The second one - download [bootstrap-prepack](https://api.github.com/repos/ipselon/bootstrap-prepack/zipball/master) from [Structor Market](http://helmetrex.com). Unpack all files in empty folder and run 
+
+    npm install
+
+ 
