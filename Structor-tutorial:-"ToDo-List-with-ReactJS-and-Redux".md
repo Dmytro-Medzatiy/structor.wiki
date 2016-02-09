@@ -175,7 +175,7 @@ All Structor’s shortcuts are described in Wiki pages on GitHub here: [Structor
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-breadcrumbs.png)
 
-Add a style to the Grid: marginTop with value 50px. 
+Add a style to the Grid: marginTop with value 4em. 
 
 In Structor we have two ways to add properties to the component. 
 
