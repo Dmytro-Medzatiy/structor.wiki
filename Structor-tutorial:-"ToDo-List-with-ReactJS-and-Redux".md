@@ -34,4 +34,8 @@ The second one - download [bootstrap-prepack](https://api.github.com/repos/ipsel
 
     npm install
 
- 
+ After finishing of node modules installation, run Structor in target folder
+
+    structor
+
+Structor runs as an HTTP server on local machine. Open your browser and enter '''localhost:2222/structor'''
