@@ -66,10 +66,12 @@ server.js
 
 * `public` is an output folder for webpack which will build exported pages in the final.
 
-* `server` folder is here because bootstrap-prepack has an example of back-end server which use this folder. We don’t need it in our application so far. We can delete it.
+* `server` folder is here as an example of back-end server.
 
-* `src` folder includes sources for client and server parts of the application. We don’t need server part, so, delete it.
+* `src` folder includes sources for client and server parts of the application. 
 
 * standard files for GitHub and npm. 
 
-* the last file is an Express server script which we will run after the final build of our application.
+* `server.js` - the Express server script which we will run after the final build of our application.
+
+
