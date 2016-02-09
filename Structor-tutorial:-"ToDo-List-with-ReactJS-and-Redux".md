@@ -135,7 +135,7 @@ src/
 
 * `actions` folder includes groups of action creators and action handlers (aka reducers). You can get familiar with the flux-standard-actions if you visit these links [redux-actions](https://github.com/acdlite/redux-actions), [redux-promise](https://github.com/acdlite/redux-promise) . All actions are listed in index.js file - this is needed by Redux container generator.
 
-* `api` folder holds files with API methods of our app.
+* `api` folder holds files with API methods of our app. We don't need it in this tutorial, so, you can delete it.
 
 * `assets` folder is for CSS, fonts, and other styling and helpful stuff.
 
@@ -152,3 +152,83 @@ src/
 ### Design stage
 
 There is a top toolbar with page controls and undo button in the top of Structor's workspace. Page controls allow to switch workspace to another page, add a new page or duplicate current one. Also, here you can change the width of the page’s viewport.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-pages-control.png)
+
+To explore all available components in the current project click on “plus” button on the left-side bar. There are groups of components on left-side panel. By clicking on a group’s label we open the list of components inside the group.
+
+When a component’s item is selected in the list, we can choose a variant of the component by clicking on its label or see a preview by clicking on external link sign.
+
+Selected component will be automatically copied into Structor’s clipboard. Structor uses copy & paste approach to place components on the page instead of drag & drop.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-available-componens.png)
+
+As far as we use Bootstrap framework, first of all, we have to put Grid component on the page. Select one of the predefined variants and replace existing h3 component on the page with Grid component in the clipboard. To do that we have to select h3 component on the page and choose option “Replace” from the component toolbar. 
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-replace-component.png)
+
+As you already saw, we need to select a component by clicking on it in order to manipulate it on the page. Also, if you have to select component which is not accessible to direct selection by clicking there is a breadcrumbs which helps to correct the selection.
+
+Now select the second Row in Grid component through the breadcrumbs and delete it by clicking on trash can button on the components toolbar. Additionally, you may use the keyboard shortcut and press Del or Backspace key. 
+
+All Structor’s shortcuts are described in Wiki pages on GitHub here: [Structor shortcuts](https://github.com/ipselon/structor/wiki/Structor-shortcuts).
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-breadcrumbs.png)
+
+Add a style to the Grid: marginTop with value 50px. 
+
+In Structor we have two ways to add properties to the component. 
+
+The first is to open options dialog and type props values in JSON format on the properties tab. 
+
+The second way to add or change props values is using quick props panel. Click on the brush button on the left-side bar and a panel on the right side of the workspace will appear. On this panel you can see what properties are already set to the component and you can change them consequently. You can click on the plus button and type the name of the property and its value to add new props. 
+
+For example, set style marginTop here as well as we did it through the options dialog.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-set-props-qiuck-panel.png)
+
+Now let's make the current page more responsive to changing the page width. Left two Cols components in Row, except make them invisible while page has a small width. 
+
+Use a tree view of the page’s structure for the faster navigation. Click on the code button on the left-side bar and panel with a tree view will appear in the bottom of the workspace. Here we can select components as well as we are selecting them on the page or in the breadcrumbs.
+
+Find the first Col component in the Row and add className property using quick props panel. The same property I've added to the third Col in the Row. Then delete Panel components in each column.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-tree-view-selection.png)
+
+And the last, we have to change the property of the middle column for a small width. Try to shrink the width of the page to check if it works correctly.
+
+From this point we can start compose UI for github data. 
+
+### UI composition
+
+We have a blueprint of UI where future components were outlined. As you can see, there are four components on the blueprint. The first is a form, the second is a table were github data will be presented. The third and the fourth components are simple components which represent header and row in the table.
+
+![](https://github.com/ipselon/structor/blob/master/images/blueprint.png)
+
+According to the blueprint, we have to add something that will contain inputs and button. Place standard HTML form on the page instead of Panel in Col component, but let's do that in some different way than you already used previously. 
+
+When a component on the page is selected a toolbar appeared. On this toolbar you can see a set of buttons for quick adding new component relatively the selected one. So, we can add a new component above or below selected one, either as the first or as the last child. Also, we can wrap or replace selected component with a new one.
+
+Click on "Replace" button and an input field will appear in which you can type the name of the required component. And if you tap the return button and there is such name in the list of available components, a new component will be added to the page instead of selected one.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-quick-add-component.png)
+
+Put a Grid component with two columns in the empty form. And delete not necessary panels from columns. Then place a Bootstrap Input component into the first Col. 
+
+And now we have to learn how to copy components. In order to copy a component, select it and choose copy button from the toolbar. Now component copied into the clipboard.
+
+It is worth to explain that when clipboard contains a component all buttons in the toolbar are changed and execute different pasting actions. You can clear clipboard or execute paste action and the toolbar will be changed back.
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-copied-in-clipboard.png)
+
+So, select the column and choose insert into as the first element. Now input is copied. You can use keyboard shortcuts to operate faster.
+
+I think that you already learned enough to understand how to compose and manipulate components in Structor. That’s why you have to compose without directives here. I need to say that in the final composition the form will have only one input field and the table will have only three columns.
+
+In addition, I want to say that every component or composition of components on the page can be saved as a variant of root component. So, you may create your own templates of compositions and reuse them.
+
+Here is the final composition of UI:
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-final-composition.png)
+
+Now we have to create a real React components connected with Redux. How to do this read in the second part of this tutorial.
