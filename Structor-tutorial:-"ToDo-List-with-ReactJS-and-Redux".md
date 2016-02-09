@@ -38,5 +38,38 @@ The second one - download [bootstrap-prepack](https://api.github.com/repos/ipsel
 
     structor
 
-Structor runs as an HTTP server on local machine. Open your browser and enter  the address ```localhost:2222/structor```
+Structor runs as an HTTP server on local machine. Open your browser and enter  the address `localhost:2222/structor`
 
+In the browser you will see starting page of the cloned project with one existing component
+
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-empty-page-after-first-start.png)
+
+That means Structor successfully downloaded the source code of the project and we can examine its structure using our favorite development environment. 
+
+```
+.structor/
+build-conf/
+public/
+server/
+src/
+ |--client/
+ |--server/
+...
+README.md
+package.json
+server.js
+```
+
+* `.structor` folder is a metadata folder for Structor, you may read about its [content](https://github.com/ipselon/bootstrap-prepack/wiki/The-source-code-structure) in Wiki pages of bootstrap-prepack repo on GitHub.
+
+* `build-conf` has build configuration files.
+
+* `public` is an output folder for webpack which will build exported pages in the final.
+
+* `server` folder is here because bootstrap-prepack has an example of back-end server which use this folder. We don’t need it in our application so far. We can delete it.
+
+* `src` folder includes sources for client and server parts of the application. We don’t need server part, so, delete it.
+
+* standard files for GitHub and npm. 
+
+* the last file is an Express server script which we will run after the final build of our application.
