@@ -211,7 +211,7 @@ When a component on the page is selected a toolbar appeared. On this toolbar, yo
 
 Click on "Replace" button and an input field will appear in which you can type the name of the required component. And if you tap the return button and there is such name in the list of available components, a new component will be added to the page instead of selected one.
 
-![](https://raw.githubusercontent.com/Dmytro-Medzatiy/structor_todo/master/Structor-set-props-qiuck-panel_todo.png)
+![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-quick-add-component.png)
 
 Put a Grid component with two columns in the empty form. And delete not necessary panels from columns. Then place a Bootstrap Input component into the first Col. 
 
