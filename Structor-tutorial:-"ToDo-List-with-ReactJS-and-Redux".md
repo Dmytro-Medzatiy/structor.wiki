@@ -2,7 +2,7 @@
 
 ### Intro
 
-Here you can find how React components and Redux infrastructure can be designed and created easily in Structor for simple example - ***Todo List***.
+Here you can find how React components and Redux infrastructure can be designed and created easily in Structor for a simple example - ***Todo List***.
 
 We're going to create a simple component which is a classic ***Todo List*** with filters.
 
@@ -40,7 +40,7 @@ The second one - download [bootstrap-prepack](https://api.github.com/repos/ipsel
 
 Structor runs as an HTTP server on local machine. Open your browser and enter  the address `localhost:2222/structor`
 
-In the browser you will see starting page of the cloned project with one existing component
+In the browser, you will see starting page of the cloned project with one existing component
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/screen-empty-page-after-first-start.png)
 
@@ -60,7 +60,7 @@ package.json
 server.js
 ```
 
-* `.structor` folder is a metadata folder for Structor, you may read about its [content](https://github.com/ipselon/bootstrap-prepack/wiki/The-source-code-structure) in Wiki pages of bootstrap-prepack repo on GitHub.
+* `.structor` folder is a metadata folder for Structor, you may read about its [content](https://github.com/ipselon/bootstrap-prepack/wiki/The-source-code-structure) in Wiki pages of the bootstrap-prepack repo on GitHub.
 
 * `build-conf` has build configuration files.
 
@@ -74,7 +74,7 @@ server.js
 
 * `server.js` - the Express server script which we will run after the final build of our application.
 
-As a final preparation of the source code before the design stage we have to edit the express server startup methods in `server.js` file. We have to remove methods of data reading from local files.
+As a final preparation of the source code before the design stage, we have to edit the express server startup methods in `server.js` file. We have to remove methods of data reading from local files.
 
 ```diff
 var fs = require('fs-extra');
@@ -133,7 +133,7 @@ src/
      |--store/
 ```
 
-* `actions` folder includes groups of action creators and action handlers (aka reducers). You can get familiar with the flux-standard-actions if you visit these links [redux-actions](https://github.com/acdlite/redux-actions), [redux-promise](https://github.com/acdlite/redux-promise) . All actions are listed in index.js file - this is needed by Redux container generator.
+* `actions` folder includes groups of action creators and action handlers (aka reducers). You can get familiar with the flux-standard-actions if you visit these links [redux-actions](https://github.com/acdlite/redux-actions), [redux-promise](https://github.com/acdlite/redux-promise) . All actions are listed in the index.js file - this is needed by Redux container generator.
 
 * `api` folder holds files with API methods of our app. We don't need it in this tutorial, so, you can delete it.
 
@@ -155,7 +155,7 @@ There is a top toolbar with page controls and undo button in the top of Structor
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-pages-control.png)
 
-To explore all available components in the current project click on “plus” button on the left-side bar. There are groups of components on left-side panel. By clicking on a group’s label we open the list of components inside the group.
+To explore all available components in the current project click on “plus” button on the left-side bar. There are groups of components on left-side panel. By clicking on a group’s label, we open the list of components inside the group.
 
 When a component’s item is selected in the list, we can choose a variant of the component by clicking on its label or see a preview by clicking on external link sign.
 
@@ -163,7 +163,7 @@ Selected component will be automatically copied into Structor’s clipboard. Str
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-available-componens.png)
 
-As far as we use Bootstrap framework, first of all, we have to put Grid component on the page. Select one of the predefined variants and replace existing h3 component on the page with Grid component in the clipboard. To do that we have to select h3 component on the page and choose option “Replace” from the component toolbar. 
+As far as we use Bootstrap framework, first of all, we have to put Grid component on the page. Select one of the predefined variants and replace existing h3 component on the page with Grid component in the clipboard. To do that we have to select the h3 component on the page and choose option “Replace” from the component toolbar. 
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-replace-component.png)
 
@@ -181,7 +181,7 @@ In Structor we have two ways to add properties to the component.
 
 The first is to open options dialog and type props values in JSON format on the properties tab. 
 
-The second way to add or change props values is using quick props panel. Click on the brush button on the left-side bar and a panel on the right side of the workspace will appear. On this panel you can see what properties are already set to the component and you can change them consequently. You can click on the plus button and type the name of the property and its value to add new props. 
+The second way to add or change props values is using quick props panel. Click on the brush button on the left-side bar and a panel on the right side of the workspace will appear. On this panel, you can see what properties are already set to the component and you can change them consequently. You can click on the plus button and type the name of the property and its value to add new props. 
 
 For example, set style marginTop here as well as we did it through the options dialog.
 
@@ -191,13 +191,13 @@ Now let's make the current page more responsive to changing the page width. Left
 
 Use a tree view of the page’s structure for the faster navigation. Click on the code button on the left-side bar and panel with a tree view will appear in the bottom of the workspace. Here we can select components as well as we are selecting them on the page or in the breadcrumbs.
 
-Find the first Col component in the Row and add className property using quick props panel. The same property I've added to the third Col in the Row. Then delete Panel components in each column.
+Find the first Col component in the Row and add the className property using quick props panel. The same property I've added to the third Col in the Row. Then delete Panel components in each column.
 
 ![](https://raw.githubusercontent.com/ipselon/structor/master/images/structor-tree-view-selection.png)
 
 And the last, we have to change the property of the middle column for a small width. Try to shrink the width of the page to check if it works correctly.
 
-From this point we can start compose UI for github data. 
+From this state, we can start to compose UI for _ToDo_. 
 
 ### UI composition
 
@@ -207,7 +207,7 @@ We have a blueprint of UI where future components were outlined. As you can see,
 
 According to the blueprint, we have to add something that will contain inputs and button. Place standard HTML form on the page instead of Panel in Col component, but let's do that in some different way than you already used previously. 
 
-When a component on the page is selected a toolbar appeared. On this toolbar you can see a set of buttons for quick adding new component relatively the selected one. So, we can add a new component above or below selected one, either as the first or as the last child. Also, we can wrap or replace selected component with a new one.
+When a component on the page is selected a toolbar appeared. On this toolbar, you can see a set of buttons for quick adding new component relatively the selected one. So, we can add a new component above or below selected one, either as the first or as the last child. Also, we can wrap or replace selected component with a new one.
 
 Click on "Replace" button and an input field will appear in which you can type the name of the required component. And if you tap the return button and there is such name in the list of available components, a new component will be added to the page instead of selected one.
 
