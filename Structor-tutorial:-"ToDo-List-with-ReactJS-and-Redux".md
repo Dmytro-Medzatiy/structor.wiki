@@ -185,7 +185,7 @@ The second way to add or change props values is using quick props panel. Click o
 
 For example, set style marginTop here as well as we did it through the options dialog.
 
-![](https://raw.githubusercontent.com/Dmytro-Medzatiy/structor/master/images/structor-set-props-qiuck-panel_todo.png)
+![Structor-set-props-qiuck-panel_todo.png](https://github.com/Dmytro-Medzatiy/structor_todo/blob/master/Structor-set-props-qiuck-panel_todo.png?raw=true)
 
 Now let's make the current page more responsive to changing the page width. Left two Cols components in Row, except make them invisible while page has a small width. 
 
